@@ -402,6 +402,7 @@ function createService({
     ['/access.css', '../src/access.css'],
     ['/line.woff2', '../src/line.woff2'],
     ['/sans.woff2', '../src/sans.woff2'],
+    ['/backgrounds/horizon.webp', '../src/backgrounds/horizon.webp'],
     ['/backgrounds/stories.webp', '../src/backgrounds/stories.webp'],
     ['/outfit.woff2', '../src/outfit.woff2'],
     ['/backgrounds/login.webp', '../src/backgrounds/login.webp'],

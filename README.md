@@ -2,7 +2,9 @@
 
 ![AIVI CRM homepage](Homepage.jpg)
 
-[Desktop and phone preview](Workspace.jpg) · [Sign-in preview](Sign-in.jpg) · [Request access preview](Request-access.jpg)
+[Sales tour](Tour.jpg) · [Desktop and phone preview](Workspace.jpg) · [Team dashboards](Teams.jpg) · [Product pipelines](Pipelines.jpg) · [Sign-in preview](Sign-in.jpg) · [Request access preview](Request-access.jpg)
+
+Scroll over a feature card to move left or right. A horizontal trackpad gesture, Shift + wheel, arrow keys and swiping also work. Scrolling outside the cards or past the last card continues down the page.
 
 Independent project. Run `python3 src/build.py` after changing files under `src/`, then `python3 -m http.server 4173` and visit http://localhost:4173/. The public homepage and the private service share `src/landing.js` and `src/landing.css`. The device tour uses fictional leads and never writes to the CRM.
 

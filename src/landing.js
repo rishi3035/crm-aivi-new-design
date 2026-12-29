@@ -59,7 +59,8 @@ function renderLanding(
   const platform = [
     ['Explore features', '@gallery'],
     ['Desktop & mobile', '@devices'],
-    ['Open CRM', choose],
+    ['Team dashboards', '@teams'],
+    ['Compare pipelines', '@workspaces'],
   ]
   const workspaces = [
     ['CampusOS', workspace('CampusOS')],
@@ -83,14 +84,14 @@ function renderLanding(
     <div class="stage">
       <div class="opening">
         <h1>AIVI for sales teams</h1>
-        <p>Track leads, book demos and manage follow-ups in one CRM. See how calls turn into revenue across CampusOS and HackMyWebsite.</p>
+        <p>Know who to call, what you promised and when to follow up. Manage CampusOS and HackMyWebsite deals from the first hello to a signed agreement.</p>
         <button class="filmLink" data-jump="workflow"><span></span>Take a tour of AIVI CRM <i>3 steps</i></button>
         <div class="workspaceBar">
           <select aria-label="Choose a workspace"><option value="">Select workspace</option><option value="CampusOS">CampusOS</option><option value="HMW">HackMyWebsite</option></select>
           <a href="${choose}">Open workspace ${arrow}</a>
         </div>
       </div>
-      <div class="gallery" id="gallery" role="region" aria-label="Explore AIVI CRM" aria-roledescription="carousel">
+      <div class="gallery" id="gallery" role="region" aria-label="Explore AIVI CRM" aria-description="Scroll over a card or use the left and right arrows to browse." aria-roledescription="carousel">
         <svg width="0" height="0" aria-hidden="true"><defs>
           <clipPath id="wing" clipPathUnits="objectBoundingBox">
             <path d="M0 .145 Q0 .012 .127 .045 L.84 .17 Q1 .195 1 .295 L1 .705 Q1 .805 .84 .83 L.127 .955 Q0 .988 0 .855 Z"/>
@@ -100,10 +101,12 @@ function renderLanding(
           .map(
             ([name, caption], i) =>
               `<button class="cover photo${photo[i]}" data-story="${i}" aria-label="${name}" data-slot="${((i + 3) % 7) - 3}">
-            <span class="face"><b>${name}</b><span class="caption">${caption}</span><span class="openIcon">Open</span></span>
+            <span class="face"><b>${name}</b><span class="caption">${caption}</span><span class="openIcon">Open ${arrow}</span></span>
           </button>`,
           )
           .join('')}</div>
+        <div class="scrollCue"><i></i>Scroll to browse</div>
+        <span class="featureCount" aria-live="polite"></span>
         <div class="rackTools"><button aria-label="Previous feature">${arrow}</button><div class="indices">${stories
           .map(
             ([name], i) =>
@@ -120,33 +123,109 @@ function renderLanding(
         <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v5m10-5v5M3 10h18m-13 5h3m3 0h2"/></svg>Google Calendar</span>
       </div>
     </div>
-    <section id="workflow" aria-label="How it works">
+    <section id="workflow" aria-labelledby="workflowTitle">
       <div class="sceneCopy">
         <div class="overline">How it works</div>
-        <div class="sceneSteps">${['Call', 'Follow-up', 'Demo'].map((name, i) => `<button data-step="${i}">0${i + 1} &nbsp;${name}</button>`).join('')}</div>
-        <div aria-live="polite"><h2></h2><p></p></div>
-        <button class="sceneNext"></button>
+        <h2 id="workflowTitle">From the first call<br>to a booked demo.</h2>
+        <div class="sceneSteps">${[
+          [
+            'Log the call',
+            'Keep the contact, outcome and notes together. Anyone picking up the lead can see what the customer asked for.',
+          ],
+          [
+            'Schedule a callback',
+            'When a prospect says “next month”, choose Follow up later and set a date. The lead returns to your call queue when it’s due.',
+          ],
+          [
+            'Book the demo',
+            'Check the team calendar, invite the right people and add a Google Meet link to the event.',
+          ],
+        ]
+          .map(
+            (
+              [title, body],
+              i,
+            ) => `<button data-step="${i}" aria-controls="walkthrough">
+          <span>0${i + 1}</span><b>${title}</b><i aria-hidden="true"></i><span class="stepText">${body}</span></button>`,
+          )
+          .join('')}
+        </div>
       </div>
-      <div class="tourCard" aria-hidden="true">
-        <div class="tourIdentity">${mark} CampusOS <span>Sample lead</span></div>
-        <h3>Northstar College</h3>
-        <p>Meera Kapoor · Placement head</p>
-        <div class="tourTrack"><i></i><i></i><i></i></div>
-        <strong></strong><small></small>
+      <div class="demoScene photo3">
+        <div class="tourCard" id="walkthrough" aria-live="polite">
+          <div class="tourIdentity">${mark} CampusOS <span>Sample lead</span></div>
+          <div class="contactRow"><b>MK</b><div><h3>Meera Kapoor</h3><p>Placement head · Northstar College</p></div></div>
+          <div class="stepPreview"></div>
+          <div class="tourBottom"><strong></strong><button class="sceneNext"></button></div>
+        </div>
       </div>
     </section>
-    <section id="devices">
-      <div class="overline">Workspace preview</div>
-      <h2>Your pipeline, wherever you work.</h2>
-      <p>Choose a lead to see the same conversation on desktop and mobile.</p>
+    <section id="devices" aria-labelledby="devicesTitle">
+      <div class="overline">Interactive preview</div>
+      <h2 id="devicesTitle">One lead. Two screens.</h2>
+      <p>Choose a lead to see its call history, deal stage and next activity across both views.</p>
       <div class="deviceActions">${deviceAction}<a href="${request}">Request access ${arrow}</a></div>
       ${crmDevices(mark)}
     </section>
-    <div class="endLine">${brand}<div>${links([
-      ['Workspaces', choose],
-      ['Sign in', login],
-      ['Request access', request],
-    ])}</div><button data-jump="top">Back to top ↑</button></div>
+    <section id="teams" aria-labelledby="teamTitle">
+      <div class="teamCopy">
+        <div class="overline">Team dashboards</div>
+        <h2 id="teamTitle">A view for every role.</h2>
+        <div class="roleChoice" aria-label="Preview a dashboard" role="group">
+          ${['Employee', 'Team lead', 'Executive'].map((role, i) => `<button data-view="${i}" aria-controls="roleExample">${role}</button>`).join('')}
+        </div>
+        <p aria-live="polite"></p>
+      </div>
+      <div id="roleExample"></div>
+    </section>
+    <section id="workspaces" aria-labelledby="productsTitle">
+      <div class="overline">Workspaces</div>
+      <h2 id="productsTitle">Two products. Two sales pipelines.</h2>
+      <div class="productPair">
+        ${[
+          [
+            'CampusOS',
+            'Colleges & universities',
+            'Keep the placement team, demo notes and agreements on one college record. Track each pilot through to payment.',
+            ['Demo', 'MOU', 'Pilot', 'Payment'],
+          ],
+          [
+            'HackMyWebsite',
+            'Startups & agencies',
+            'Follow a business from its first website scan to a paid plan. See who received a score and which trials need a proposal.',
+            ['Scan', 'Score', 'Trial', 'Proposal'],
+          ],
+        ]
+          .map(
+            (
+              [name, market, body, stages],
+              i,
+            ) => `<a class="productTile photo${i ? 2 : 6}" href="${workspaces[i][1]}">
+          <div class="tileArt"><span>${market}</span><b>${arrow}</b><h3>${name}</h3></div>
+          <p>${body}</p><div class="milestones">${stages.map((stage) => `<span>${stage}</span>`).join(arrow)}</div>
+        </a>`,
+          )
+          .join('')}
+      </div>
+    </section>
+    <div class="landingFoot" role="contentinfo">
+      <div class="footTop"><h2>Ready for your next call?</h2><div>${cta}<a href="${request}">Request access ${arrow}</a></div></div>
+      <div class="footMap">
+        <div>${brand}<p>Revenue OS for CampusOS and HackMyWebsite sales teams.</p></div>
+        <div><b>Product</b>${links([
+          ['Features', '@gallery'],
+          ['How it works', '@workflow'],
+          ['Live preview', '@devices'],
+          ['Team dashboards', '@teams'],
+        ])}</div>
+        <div><b>Workspaces</b>${links(workspaces)}${links([['Compare pipelines', '@workspaces']])}</div>
+        <div><b>Access</b>${links([
+          ['Sign in', login],
+          ['Request access', request],
+        ])}${demo ? '<a href="#demo-0">Sample dashboard</a>' : ''}</div>
+      </div>
+      <div class="footBase"><span>© ${new Date().getFullYear()} AIVI</span><button data-jump="top">Back to top ↑</button></div>
+    </div>
     <dialog class="storyDialog"><button aria-label="Close feature">×</button><div></div></dialog>
   </div>`
   const front = root.querySelector('.front')
@@ -178,54 +257,109 @@ function renderLanding(
   const tour = front.querySelector('#workflow')
   const steps = [
     [
-      'Pick up where you left off.',
-      'Before you call, review the last conversation. Save the outcome and any questions on the same lead.',
-      'Schedule a follow-up',
+      'Call logged',
+      'Follow up',
+      `
+      <div class="callLine">
+        <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 3 5-1 2 6-3 2q2 5 7 7l2-3 6 2-1 5C11 23 1 13 3 3Z"/></svg>
+        Outgoing call <time>04:32</time></div>
+      <small>Call notes</small><p>Placement week ends on 17 February. Call Meera the next day to arrange a faculty walkthrough.</p>`,
     ],
     [
-      'Call back at the right time.',
-      'When a college asks you to check in next month, move it to Follow up later and choose the date. It’ll appear in your callback list.',
-      'Book a demo',
+      'Follow up later',
+      'Book demo',
+      `
+      <div class="callLine">February <time>2:30 PM</time></div>
+      <div class="dateRow">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, i) => `<span>${day}<b>${i + 16}</b></span>`).join('')}</div>
+      <p>Call Meera to confirm a time for the demo.</p>`,
     ],
     [
-      'Bring the team to the demo.',
-      'Find an open slot, schedule the meeting and add a Meet link. The team can see the booking on the calendar.',
-      'Explore the workspace',
+      'Demo scheduled',
+      'See preview',
+      `
+      <div class="callLine">Faculty walkthrough <time>30 min</time></div>
+      <small>Friday, 20 February</small>
+      <div class="scheduled"><b>11:00 – 11:30 AM</b><span>Google Meet · Northstar College</span></div>`,
     ],
   ]
   const next = tour.querySelector('.sceneNext')
   const tabs = tour.querySelectorAll('[data-step]')
+  const card = tour.querySelector('.tourCard')
   function step(n) {
     tabs.forEach((el, i) => el.setAttribute('aria-pressed', String(i === n)))
-    const [heading, body, label] = steps[n]
-    tour.querySelector('h2').textContent = heading
-    tour.querySelector('p').textContent = body
-    const card = tour.querySelector('.tourCard')
-    card.querySelector('strong').textContent = [
-      'Call logged',
-      'Follow up later',
-      'Demo scheduled',
-    ][n]
-    card.querySelector('small').textContent = [
-      'Asked to reconnect after placement week.',
-      'Callback · 18 Feb, 2:30 PM',
-      'Faculty walkthrough · 20 Feb, 11:00 AM',
-    ][n]
-    card
-      .querySelectorAll('i')
-      .forEach((dot, i) => dot.classList.toggle('done', i <= n))
+    const [status, label, preview] = steps[n]
+    card.querySelector('strong').textContent = status
+    card.querySelector('.stepPreview').innerHTML = '<div>' + preview + '</div>'
     next.innerHTML = label + arrow
     next.onclick = () =>
-      n < steps.length - 1
-        ? step(n + 1)
-        : head.querySelector('[data-jump="devices"]').click()
+      n < steps.length - 1 ? step(n + 1) : jumpTo('devices')
   }
   tabs.forEach((el, i) => (el.onclick = () => step(i)))
   step(0)
+  const jumpTo = (name) => {
+    const target = front.querySelector(name === 'top' ? '.stage' : '#' + name)
+    target.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth',
+      block: name === 'gallery' ? 'center' : 'start',
+    })
+  }
+  for (const btn of front.querySelectorAll('[data-jump]'))
+    btn.onclick = () => jumpTo(btn.dataset.jump)
   setupGallery(front, stories, photo, cta)
   bindCrmDevices(front)
+  bindTeamPreview(front.querySelector('#teams'))
 }
 
+function bindTeamPreview(section) {
+  const views = [
+    [
+      'Start with the calls due today. Review the last note, log the outcome and see how many calls are left to reach your target.',
+      'Daily calls',
+      '31',
+      '45 calls',
+      'Next callback',
+      'Northstar College · 2:30 PM',
+    ],
+    [
+      'See how your team is progressing. Review overdue follow-ups, check demo bookings and spot leads that need an owner.',
+      'Demos booked this week',
+      '18',
+      '24 demos',
+      'Team follow-ups',
+      '3 overdue · 9 due today',
+    ],
+    [
+      'Compare booked revenue with monthly targets. Review pipeline performance by department and see where deals are stalling.',
+      'Monthly revenue',
+      '₹5.8L',
+      '₹10L',
+      'Closed won',
+      '14 deals this month',
+    ],
+  ]
+  const controls = section.querySelectorAll('[data-view]')
+  function select(i) {
+    controls.forEach((button, index) =>
+      button.setAttribute('aria-pressed', String(i === index)),
+    )
+    const [copy, metric, value, target, label, detail] = views[i]
+    section.querySelector('p').textContent = copy
+    const percentage = [69, 75, 58][i]
+    section.querySelector('#roleExample').innerHTML = `
+      <div class="roleKpi"><div><small>${metric}</small><div>${value} <span>/ ${target}</span></div></div>
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="${percentage} 100" transform="rotate(-90 50 50)"/>
+          <text x="50" y="56" text-anchor="middle">${percentage}%</text>
+        </svg>
+      </div>
+      <div class="roleTask"><small>${label}</small><b>${detail}</b></div>
+      <div class="roleMeta">${controls[i].textContent} dashboard <span>Sample data</span></div>`
+  }
+  controls.forEach((el, i) => (el.onclick = () => select(i)))
+  select(0)
+}
 function setupGallery(root, stories, photo, cta) {
   const rack = root.querySelector('.gallery')
   const cards = [...rack.querySelectorAll('.cover')]
@@ -237,8 +371,17 @@ function setupGallery(root, stories, photo, cta) {
     dragged = false
   function show(n) {
     focus = (n + cards.length) % cards.length
+    rack.querySelector('.featureCount').textContent =
+      String(focus + 1).padStart(2, '0') +
+      ' / ' +
+      String(cards.length).padStart(2, '0')
     cards.forEach((el, i) => {
       const slot = ((i - focus + 10) % 7) - 3
+      // Recycle the far edge offscreen instead of dragging it through the centre.
+      el.classList.toggle(
+        'recycled',
+        Math.abs(Number(el.dataset.slot) - slot) > 3,
+      )
       el.dataset.slot = slot
       el.tabIndex = slot ? -1 : 0
       dots[i].setAttribute('aria-pressed', String(!slot))
@@ -249,6 +392,55 @@ function setupGallery(root, stories, photo, cta) {
     .querySelectorAll('.rackTools>button')
     .forEach((el, i) => (el.onclick = () => show(focus + (i ? 1 : -1))))
   dots.forEach((el, i) => (el.onclick = () => show(i)))
+  // A mouse wheel over a card advances once per notch. Coalesce the burst of
+  // smaller deltas from a trackpad. Never capture zoom or normal page scroll
+  // past either end of the gallery.
+  let travel = 0,
+    lastEvent = -Infinity,
+    lastChange = -Infinity,
+    direction = 0
+  root.querySelector('.stage').addEventListener(
+    'wheel',
+    (event) => {
+      if (
+        !event.cancelable ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.target.closest('select') ||
+        modal.open
+      )
+        return
+      const lateral = Math.abs(event.deltaX) > Math.abs(event.deltaY)
+      const horizontal = lateral || event.shiftKey
+      if (!horizontal) {
+        if (!event.target.closest('.cover')) return
+        const rect = cards[focus].getBoundingClientRect()
+        if (rect.top < 70 || rect.bottom > innerHeight) return
+      }
+      const scale =
+        event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerWidth : 1
+      const delta = (lateral ? event.deltaX : event.deltaY) * scale
+      if (!delta) return
+      const now = performance.now()
+      const sign = Math.sign(delta)
+      const reversed = sign !== direction
+      const gap = now - lastEvent
+      if (gap > 170 || reversed) travel = 0
+      direction = sign
+      lastEvent = now
+      if (!horizontal && (focus + sign < 0 || focus + sign >= cards.length))
+        return
+      event.preventDefault()
+      if (!reversed && gap < 110 && now - lastChange < 390) return
+      travel += delta
+      if (Math.abs(travel) < 28) return
+      travel = 0
+      lastChange = now
+      show(focus + sign)
+    },
+    { passive: false },
+  )
+
   rack.onkeydown = (e) => {
     if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return
     e.preventDefault()
@@ -256,6 +448,7 @@ function setupGallery(root, stories, photo, cta) {
     cards[focus].focus({ preventScroll: true })
   }
   rack.onpointerdown = (e) => {
+    if (!e.isPrimary || e.button !== 0) return
     origin = e.clientX
     dragged = false
   }
@@ -266,6 +459,9 @@ function setupGallery(root, stories, photo, cta) {
       show(focus + (dx > 0 ? -1 : 1))
       dragged = true
     }
+    origin = null
+  }
+  rack.onpointerleave = () => {
     origin = null
   }
   rack.onpointercancel = () => {
@@ -287,16 +483,6 @@ function setupGallery(root, stories, photo, cta) {
   modal.onclick = (e) => {
     if (e.target === modal) modal.close()
   }
-  for (const btn of root.querySelectorAll('[data-jump]'))
-    btn.onclick = () =>
-      root
-        .querySelector(
-          btn.dataset.jump === 'top' ? '.stage' : '#' + btn.dataset.jump,
-        )
-        .scrollIntoView({
-          behavior: reduced.matches ? 'instant' : 'smooth',
-          block: btn.dataset.jump === 'gallery' ? 'center' : 'start',
-        })
 }
 
 function crmDevices(mark) {

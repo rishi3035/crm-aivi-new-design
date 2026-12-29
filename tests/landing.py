@@ -14,11 +14,24 @@ with sync_playwright() as runner:
     page.set_default_timeout(60000)
     page.locator('.cover[data-slot="0"]').wait_for()
     page.wait_for_timeout(1550)
+    # Exercise real wheel events in both axes without moving the document.
+    def wheel(dx,dy,slot):
+        page.mouse.wheel(dx,dy)
+        page.locator(f'.cover[data-slot="0"][data-story="{slot}"]').wait_for(timeout=3000)
+        assert page.evaluate('scrollY')==0
+        page.wait_for_timeout(180)
+    page.locator('.cover[data-slot="0"]').hover()
+    wheel(110,0,1)
+    wheel(-110,0,0)
+    page.wait_for_timeout(800)
+    wheel(0,110,1)
+    wheel(0,-110,0)
+    page.wait_for_timeout(800)
     page.get_by_role('button', name='Next feature').click()
     page.locator('.cover[data-slot="0"][aria-label="Meetings"]').click()
     page.locator('.storyDialog[open]').wait_for()
     page.keyboard.press('Escape')
-    page.get_by_role('button', name='How it works').click()
+    page.locator('.entryHead').get_by_role('button', name='How it works').click()
     page.wait_for_function('scrollY > 150')
     page.locator('[data-step="1"]').click()
     assert page.locator('.tourCard strong').inner_text()=='Follow up later'
@@ -29,6 +42,16 @@ with sync_playwright() as runner:
     for panel in ['.deskView','.phoneView']:
         assert 'Oakridge Institute' in page.locator(panel).inner_text()
     page.emulate_media(reduced_motion='reduce')
+    for role, metric in [('Team lead','Demos booked'),('Executive','Monthly revenue'),('Employee','Daily calls')]:
+        page.locator('.roleChoice').get_by_text(role,exact=True).click()
+        assert metric in page.locator('#roleExample').inner_text()
+    assert page.locator('.productTile').count()==2
+    page.locator('.footBase button').click()
+    assert page.evaluate('scrollY')==0
+    page.locator('[data-index="6"]').click()
+    page.locator('.cover[data-slot="0"]').hover()
+    page.mouse.wheel(0,200)
+    page.wait_for_function('scrollY > 0',timeout=3000)
     for width, name in [(1360, 'CampusOS'), (390, 'HMW')]:
         page.set_viewport_size({'width':width, 'height':845})
         page.goto(url)
