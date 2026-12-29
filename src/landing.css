@@ -10,8 +10,6 @@
 .front nav,
 .aiviMark,
 .headActions,
-.front .workspaceBar,
-.workspaceBar a,
 .connections,
 .connections span,
 .front .rackTools,
@@ -167,113 +165,22 @@
   mix-blend-mode: overlay;
 }
 .front .opening {
-  margin: clamp(108px, 15.6svh, 182px) var(--outer) 0;
-  display: grid;
-  grid-template-columns: 1fr min(36.2vw, 620px);
-  align-items: start;
-  row-gap: 24px;
+  margin: clamp(112px, 15.5svh, 184px) var(--outer) 0;
+  text-align: center;
 }
 .front .opening h1 {
   font:
-    400 clamp(42px, 4.55vw, 86px)/1.02 Outfit,
+    400 clamp(54px, 6.35vw, 112px)/1.04 Outfit,
     sans-serif;
-  letter-spacing: -0.057em;
+  letter-spacing: -0.06em;
 }
 .front .opening p {
-  font-size: clamp(16px, 1.15vw, 21px);
-  line-height: 1.48;
-  letter-spacing: -0.006em;
-  color: inherit;
-  opacity: 0.9;
-  text-wrap: pretty;
-}
-.front button.filmLink,
-.front .workspaceBar {
-  border-radius: 14px;
-  background: #fff3e214;
-  border: 1px solid #ffefd83d;
-  box-shadow: 0 6px 22px #12091319;
-  align-self: end;
-  justify-self: start;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 49px;
-  padding: 3px;
-  font-size: 15px;
-  font-weight: 460;
-  letter-spacing: -0.02em;
-  backdrop-filter: blur(12px);
-}
-.front button.filmLink {
-  padding-right: 17px;
-}
-.front .filmLink span {
-  width: 71px;
-  height: 100%;
-  border-radius: 8px;
-  background:
-    linear-gradient(#210e191a, #0003),
-    var(--architecture) 75% 44% / cover;
-  display: grid;
-  place-items: center;
-}
-.front .filmLink span:after {
-  content: '';
-  border: solid transparent;
-  border-width: 6px 0 6px 10px;
-  border-left-color: white;
-  filter: drop-shadow(0 1px 4px black);
-}
-.front .filmLink i {
-  font-style: normal;
-  opacity: 0.68;
-}
-.front button.filmLink:hover,
-.front .workspaceBar:hover {
-  background: #ffebe424;
-}
-.front .workspaceBar {
-  width: 96%;
-  justify-content: space-between;
-}
-.front .workspaceBar select {
-  max-width: none;
-  width: 0;
-  flex: 1;
-  cursor: pointer;
-  appearance: auto;
-  box-shadow: none;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font:
-    400 16px Outfit,
-    sans-serif;
-  padding: 0 10px;
-  height: 100%;
-  margin: 0 5px 0 0;
-}
-.front .workspaceBar option {
-  color: #201a20;
-  background: white;
-}
-.front .workspaceBar a {
-  border-radius: 8px;
-  justify-content: center;
-  gap: 24px;
-  background: #fff9ef;
-  color: #20191a;
-  font-size: 14px;
-  height: 100%;
-  padding: 0 16px;
-  transition: background 0.2s;
-}
-.front .workspaceBar a:hover {
-  background: white;
-}
-.front .workspaceBar svg {
-  width: 17px;
+  margin: clamp(12px, 1.7svh, 22px) auto 0;
+  font-size: clamp(16px, 1.28vw, 21px);
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  opacity: 0.86;
+  text-wrap: balance;
 }
 .front .gallery {
   position: relative;
@@ -1228,9 +1135,7 @@
 .light .front .entryHead.filled {
   background: #fffaf2eb;
 }
-.light .front .entryHead nav,
-.light .front .workspaceBar,
-.light .front button.filmLink {
+.light .front .entryHead nav {
   border-color: #4b301526;
   background: #fffaf282;
 }
@@ -1243,10 +1148,6 @@
 }
 .light .front .entryHead details > div > *:hover {
   background: #4b301510;
-}
-.light .front .workspaceBar a {
-  background: #352c20;
-  color: white;
 }
 .light .front .rackTools > button {
   border-color: #352c2055;
@@ -1604,16 +1505,6 @@
     gap: 18px;
     font-size: 14px;
   }
-  .front .opening {
-    grid-template-columns: 1fr 43vw;
-  }
-  .front .workspaceBar {
-    width: 100%;
-  }
-  .front .workspaceBar a {
-    gap: 10px;
-    padding: 0 12px;
-  }
   .front #devices {
     padding-inline: 5vw;
   }
@@ -1645,19 +1536,6 @@
     left: auto;
     right: 0;
   }
-  .front .opening {
-    grid-template-columns: 1fr 45vw;
-  }
-  .front .opening h1 {
-    font-size: 5vw;
-  }
-  .front .workspaceBar select {
-    font-size: 14px;
-    padding: 0 5px;
-  }
-  .front .workspaceBar a {
-    font-size: 13px;
-  }
   .front .sceneSteps button {
     padding: 8px 10px;
   }
@@ -1685,42 +1563,17 @@
     height: 30px;
   }
   .front .stage {
-    height: clamp(775px, 100svh, 1020px);
+    height: clamp(650px, 100svh, 1000px);
   }
   .front .opening {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    margin: clamp(85px, 11svh, 138px) 6vw 0;
-    text-align: center;
+    margin: clamp(96px, 14svh, 152px) 5vw 0;
   }
   .front .opening h1 {
-    font-size: clamp(32px, 9vw, 53px);
+    font-size: min(11.1vw, 67px);
   }
   .front .opening p {
-    font-size: clamp(15px, 3.8vw, 18px);
-    max-width: 27em;
-    line-height: 1.42;
-  }
-  .front button.filmLink,
-  .front .workspaceBar {
-    align-self: center;
-    height: 44px;
-    font-size: 14px;
-  }
-  .front .workspaceBar {
-    max-width: 400px;
-  }
-  .front button.filmLink {
-    order: 4;
-    height: 36px;
-    font-size: 13px;
-    gap: 8px;
-    padding-right: 10px;
-  }
-  .front .filmLink span {
-    width: 46px;
+    font-size: clamp(15px, 3.75vw, 18px);
+    max-width: 26em;
   }
   .front button.cover {
     width: min(51vw, 28svh);
@@ -1865,9 +1718,6 @@
   .front .entryHead .inside {
     padding: 0 10px;
     font-size: 13px;
-  }
-  .front .workspaceBar svg {
-    display: none;
   }
   .front .connections span {
     font-size: 13px;

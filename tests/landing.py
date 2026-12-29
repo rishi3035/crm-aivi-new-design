@@ -21,6 +21,17 @@ with sync_playwright() as runner:
         assert page.evaluate('scrollY')==0
         page.wait_for_timeout(180)
     page.locator('.cover[data-slot="0"]').hover()
+    # A single swipe may keep delivering momentum after the slide animation.
+    page.evaluate("""async () => {
+        const card = document.querySelector('.cover[data-slot="0"]')
+        for (const deltaX of [80, 65, 50, 42, 35, 30, 28, 21, 19, 16, 14, 13, 11, 9, 8, 5, 3, 1]) {
+            card.dispatchEvent(new WheelEvent('wheel', {deltaX, cancelable:true, bubbles:true}))
+            await new Promise(resolve=>setTimeout(resolve,40))
+        }
+    }""")
+    assert page.locator('.cover[data-slot="0"]').get_attribute('data-story')=='1'
+    page.wait_for_timeout(300)
+    wheel(-110,0,0)
     wheel(110,0,1)
     wheel(-110,0,0)
     page.wait_for_timeout(800)
@@ -55,12 +66,19 @@ with sync_playwright() as runner:
     for width, name in [(1360, 'CampusOS'), (390, 'HMW')]:
         page.set_viewport_size({'width':width, 'height':845})
         page.goto(url)
-        page.locator('.workspaceBar select').select_option(name)
-        assert page.locator('.workspaceBar a').get_attribute('href')=='?product='+name+'#login'
+        assert page.locator('.opening > h1').count()==1
+        assert page.locator('.opening > p').count()==1
+        assert not page.locator('.opening :is(a,button,select)').count()
+        assert page.locator('.opening h1').evaluate('el=>el.offsetHeight < parseFloat(getComputedStyle(el).lineHeight)*1.2')
         page.locator('.entryHead .inside').click()
         page.get_by_text(name, exact=True).first.click()
         page.wait_for_url('**/?product='+name+'#login')
         assert page.locator('[name=workspace]').input_value()==str(int(name=='HMW'))
+        page.get_by_role('link',name='Forgot password?').click()
+        page.wait_for_url('**/?product='+name+'#reset')
+        page.get_by_role('heading',name='Reset password').wait_for()
+        page.get_by_role('link',name='Back to sign in').click()
+        page.wait_for_url('**/?product='+name+'#login')
         page.locator('.accessTabs a[href="#request"]').click()
         page.locator('[name=name]').wait_for()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')

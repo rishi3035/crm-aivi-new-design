@@ -54,6 +54,10 @@ with sync_playwright() as runner:
     page.get_by_text('No email was sent.', exact=False).wait_for()
     assert not sent, sent
 
+    page.goto(url+'#demo-login')
+    click('Forgot password?')
+    page.get_by_role('heading', name='Reset password', exact=True).wait_for()
+
     # In connected mode the provider must explicitly finish authentication.
     page.add_init_script("""
         window.revenueAuth = {

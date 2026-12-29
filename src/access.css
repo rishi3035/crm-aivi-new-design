@@ -100,13 +100,26 @@
 .passwordField .passwordInput input {
   padding-right: 76px;
 }
-.passwordField a,
+.entryPanel .forgotLink,
+.entryPanel .linkHelp summary,
 .passwordField .showPassword {
   color: var(--entryAccent);
   font-size: 14px;
   font-weight: 550;
 }
-.passwordField a:hover {
+.entryPanel form > .forgotLink,
+.entryPanel .linkHelp summary {
+  justify-self: end;
+  width: fit-content;
+  margin: -5px 0 -6px auto;
+  padding: 4px 0;
+  cursor: pointer;
+}
+.entryPanel .linkHelp p {
+  margin: 12px 0 0;
+}
+.entryPanel .forgotLink:hover,
+.entryPanel .linkHelp summary:hover {
   text-decoration: underline;
 }
 .passwordField .showPassword {

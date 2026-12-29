@@ -75,6 +75,8 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
         click(a,'Submit request')
         a.get_by_text('Request submitted').wait_for()
         click(a,'Back to sign in')
+        click(a,'Forgot password?')
+        a.get_by_text('This workspace uses email links.',exact=False).wait_for()
         a.locator('[name=email]').fill('admin@example.org')
         click(a,'Email sign-in link')
         a.get_by_text('Check your inbox').wait_for()

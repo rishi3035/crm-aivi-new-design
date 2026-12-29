@@ -84,12 +84,7 @@ function renderLanding(
     <div class="stage">
       <div class="opening">
         <h1>AIVI for sales teams</h1>
-        <p>Know who to call, what you promised and when to follow up. Manage CampusOS and HackMyWebsite deals from the first hello to a signed agreement.</p>
-        <button class="filmLink" data-jump="workflow"><span></span>Take a tour of AIVI CRM <i>3 steps</i></button>
-        <div class="workspaceBar">
-          <select aria-label="Choose a workspace"><option value="">Select workspace</option><option value="CampusOS">CampusOS</option><option value="HMW">HackMyWebsite</option></select>
-          <a href="${choose}">Open workspace ${arrow}</a>
-        </div>
+        <p>Track leads, schedule follow&#8209;ups and close deals in one CRM.</p>
       </div>
       <div class="gallery" id="gallery" role="region" aria-label="Explore AIVI CRM" aria-description="Scroll over a card or use the left and right arrows to browse." aria-roledescription="carousel">
         <svg width="0" height="0" aria-hidden="true"><defs>
@@ -229,12 +224,6 @@ function renderLanding(
     <dialog class="storyDialog"><button aria-label="Close feature">×</button><div></div></dialog>
   </div>`
   const front = root.querySelector('.front')
-  const bar = front.querySelector('.workspaceBar')
-  bar.querySelector('select').onchange = (e) => {
-    bar.querySelector('a').href = e.target.value
-      ? workspace(e.target.value)
-      : choose
-  }
   const menus = front.querySelectorAll('.entryHead details')
   front.addEventListener('click', (e) => {
     for (const d of menus)
@@ -392,51 +381,46 @@ function setupGallery(root, stories, photo, cta) {
     .querySelectorAll('.rackTools>button')
     .forEach((el, i) => (el.onclick = () => show(focus + (i ? 1 : -1))))
   dots.forEach((el, i) => (el.onclick = () => show(i)))
-  // A mouse wheel over a card advances once per notch. Coalesce the burst of
-  // smaller deltas from a trackpad. Never capture zoom or normal page scroll
-  // past either end of the gallery.
-  let travel = 0,
-    lastEvent = -Infinity,
-    lastChange = -Infinity,
-    direction = 0
+  // Keep the entire momentum tail of a swipe on the same card. A quiet
+  // interval, not the duration of the animation, ends a wheel gesture.
+  const idleMs = 240
+  let lastWheel = -Infinity
+  let travel = 0
+  let advanced = false
   root.querySelector('.stage').addEventListener(
     'wheel',
     (event) => {
-      if (
-        !event.cancelable ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.target.closest('select') ||
-        modal.open
-      )
+      if (!event.cancelable || event.ctrlKey || event.metaKey || modal.open)
         return
       const lateral = Math.abs(event.deltaX) > Math.abs(event.deltaY)
       const horizontal = lateral || event.shiftKey
-      if (!horizontal) {
-        if (!event.target.closest('.cover')) return
-        const rect = cards[focus].getBoundingClientRect()
-        if (rect.top < 70 || rect.bottom > innerHeight) return
-      }
       const scale =
         event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerWidth : 1
       const delta = (lateral ? event.deltaX : event.deltaY) * scale
       if (!delta) return
-      const now = performance.now()
-      const sign = Math.sign(delta)
-      const reversed = sign !== direction
-      const gap = now - lastEvent
-      if (gap > 170 || reversed) travel = 0
-      direction = sign
-      lastEvent = now
-      if (!horizontal && (focus + sign < 0 || focus + sign >= cards.length))
-        return
+      const gap = event.timeStamp - lastWheel
+      const direction = Math.sign(delta)
+      // Allow an intentional change of direction without counting tiny rebounds.
+      if (
+        gap >= idleMs ||
+        (gap >= 100 && direction * travel < 0 && Math.abs(delta) >= 28)
+      ) {
+        travel = 0
+        advanced = false
+      }
+      if (!horizontal && !advanced) {
+        if (!event.target.closest('.cover')) return
+        const rect = cards[focus].getBoundingClientRect()
+        if (rect.top < 70 || rect.bottom > innerHeight) return
+        if (focus + direction < 0 || focus + direction >= cards.length) return
+      }
+      lastWheel = event.timeStamp
       event.preventDefault()
-      if (!reversed && gap < 110 && now - lastChange < 390) return
+      if (advanced) return
       travel += delta
       if (Math.abs(travel) < 28) return
-      travel = 0
-      lastChange = now
-      show(focus + sign)
+      advanced = true
+      show(focus + Math.sign(travel))
     },
     { passive: false },
   )

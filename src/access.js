@@ -12,8 +12,9 @@ const accessUI = (() => {
     '<svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path fill="currentColor" d="M0 27 12 3h7L7 27zM15 17l4-8 11 18h-8l-3-6-3 6h-6z"/></svg>AIVI'
   const emailField = (autocomplete = 'email') =>
     `<label>Email address<input type="email" name="email" required maxlength="254" autocomplete="${autocomplete}" placeholder="name@company.com"></label>`
+  const resetLink = '<a class="forgotLink" href="#reset">Forgot password?</a>'
   const password = `<div class="passwordField">
-      <div><label for="crmPassword">Password</label><a href="#reset">Forgot password?</a></div>
+      <div><label for="crmPassword">Password</label>${resetLink}</div>
       <div class="passwordInput"><input id="crmPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
       <button type="button" class="showPassword" aria-controls="crmPassword" aria-label="Show password">Show</button></div>
     </div>`
@@ -64,7 +65,9 @@ const accessUI = (() => {
         'Reset password',
         'Send reset link',
         demo
-          ? 'Preview only. Password reset emails are disabled.'
+          ? product
+            ? 'Demo accounts use your approved email without a password. Return to sign in with that email. Reset emails are disabled in this preview.'
+            : 'Preview only. Password reset emails are disabled.'
           : 'Enter your account email to receive a password reset link.',
       ],
       link: [
@@ -109,14 +112,25 @@ const accessUI = (() => {
     const workspace = product
       ? `<input type="hidden" name="workspace" value="${products.indexOf(product)}">`
       : `<label>Workspace<select name="workspace"><option value="0">CampusOS</option><option value="1">HMW</option></select></label>`
+    // Email-only sign-ins have no password row to hold the recovery action.
+    const recovery =
+      demoEntry || savedDemo
+        ? resetLink
+        : view === 'link'
+          ? `<details class="linkHelp"><summary>Forgot password?</summary>
+          <p>This workspace uses email links. Enter your email above and select “Email sign-in link” to get a new link.</p></details>`
+          : view === 'verify'
+            ? `<a class="forgotLink" href="${login}">Request a new sign-in link</a>`
+            : ''
     const fields = token
-      ? ''
+      ? recovery
       : [
           isRequest ? fullName : '',
           credentials && !demoEntry
             ? emailField('username') + password
             : emailField(),
           credentials || savedDemo || isRequest ? workspace : '',
+          recovery,
         ].join('')
     const sample = demoEntry
       ? `<a class="sample" href="#demo-${products.indexOf(product)}">Explore sample dashboard ${arrow}</a>`

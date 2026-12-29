@@ -6097,13 +6097,26 @@ body.work .progressStats p {
 .passwordField .passwordInput input {
   padding-right: 76px;
 }
-.passwordField a,
+.entryPanel .forgotLink,
+.entryPanel .linkHelp summary,
 .passwordField .showPassword {
   color: var(--entryAccent);
   font-size: 14px;
   font-weight: 550;
 }
-.passwordField a:hover {
+.entryPanel form > .forgotLink,
+.entryPanel .linkHelp summary {
+  justify-self: end;
+  width: fit-content;
+  margin: -5px 0 -6px auto;
+  padding: 4px 0;
+  cursor: pointer;
+}
+.entryPanel .linkHelp p {
+  margin: 12px 0 0;
+}
+.entryPanel .forgotLink:hover,
+.entryPanel .linkHelp summary:hover {
   text-decoration: underline;
 }
 .passwordField .showPassword {
@@ -6704,8 +6717,6 @@ body.work .progressStats p {
 .front nav,
 .aiviMark,
 .headActions,
-.front .workspaceBar,
-.workspaceBar a,
 .connections,
 .connections span,
 .front .rackTools,
@@ -6861,113 +6872,22 @@ body.work .progressStats p {
   mix-blend-mode: overlay;
 }
 .front .opening {
-  margin: clamp(108px, 15.6svh, 182px) var(--outer) 0;
-  display: grid;
-  grid-template-columns: 1fr min(36.2vw, 620px);
-  align-items: start;
-  row-gap: 24px;
+  margin: clamp(112px, 15.5svh, 184px) var(--outer) 0;
+  text-align: center;
 }
 .front .opening h1 {
   font:
-    400 clamp(42px, 4.55vw, 86px)/1.02 Outfit,
+    400 clamp(54px, 6.35vw, 112px)/1.04 Outfit,
     sans-serif;
-  letter-spacing: -0.057em;
+  letter-spacing: -0.06em;
 }
 .front .opening p {
-  font-size: clamp(16px, 1.15vw, 21px);
-  line-height: 1.48;
-  letter-spacing: -0.006em;
-  color: inherit;
-  opacity: 0.9;
-  text-wrap: pretty;
-}
-.front button.filmLink,
-.front .workspaceBar {
-  border-radius: 14px;
-  background: #fff3e214;
-  border: 1px solid #ffefd83d;
-  box-shadow: 0 6px 22px #12091319;
-  align-self: end;
-  justify-self: start;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 49px;
-  padding: 3px;
-  font-size: 15px;
-  font-weight: 460;
-  letter-spacing: -0.02em;
-  backdrop-filter: blur(12px);
-}
-.front button.filmLink {
-  padding-right: 17px;
-}
-.front .filmLink span {
-  width: 71px;
-  height: 100%;
-  border-radius: 8px;
-  background:
-    linear-gradient(#210e191a, #0003),
-    var(--architecture) 75% 44% / cover;
-  display: grid;
-  place-items: center;
-}
-.front .filmLink span:after {
-  content: '';
-  border: solid transparent;
-  border-width: 6px 0 6px 10px;
-  border-left-color: white;
-  filter: drop-shadow(0 1px 4px black);
-}
-.front .filmLink i {
-  font-style: normal;
-  opacity: 0.68;
-}
-.front button.filmLink:hover,
-.front .workspaceBar:hover {
-  background: #ffebe424;
-}
-.front .workspaceBar {
-  width: 96%;
-  justify-content: space-between;
-}
-.front .workspaceBar select {
-  max-width: none;
-  width: 0;
-  flex: 1;
-  cursor: pointer;
-  appearance: auto;
-  box-shadow: none;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font:
-    400 16px Outfit,
-    sans-serif;
-  padding: 0 10px;
-  height: 100%;
-  margin: 0 5px 0 0;
-}
-.front .workspaceBar option {
-  color: #201a20;
-  background: white;
-}
-.front .workspaceBar a {
-  border-radius: 8px;
-  justify-content: center;
-  gap: 24px;
-  background: #fff9ef;
-  color: #20191a;
-  font-size: 14px;
-  height: 100%;
-  padding: 0 16px;
-  transition: background 0.2s;
-}
-.front .workspaceBar a:hover {
-  background: white;
-}
-.front .workspaceBar svg {
-  width: 17px;
+  margin: clamp(12px, 1.7svh, 22px) auto 0;
+  font-size: clamp(16px, 1.28vw, 21px);
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  opacity: 0.86;
+  text-wrap: balance;
 }
 .front .gallery {
   position: relative;
@@ -7922,9 +7842,7 @@ body.work .progressStats p {
 .light .front .entryHead.filled {
   background: #fffaf2eb;
 }
-.light .front .entryHead nav,
-.light .front .workspaceBar,
-.light .front button.filmLink {
+.light .front .entryHead nav {
   border-color: #4b301526;
   background: #fffaf282;
 }
@@ -7937,10 +7855,6 @@ body.work .progressStats p {
 }
 .light .front .entryHead details > div > *:hover {
   background: #4b301510;
-}
-.light .front .workspaceBar a {
-  background: #352c20;
-  color: white;
 }
 .light .front .rackTools > button {
   border-color: #352c2055;
@@ -8298,16 +8212,6 @@ body.work .progressStats p {
     gap: 18px;
     font-size: 14px;
   }
-  .front .opening {
-    grid-template-columns: 1fr 43vw;
-  }
-  .front .workspaceBar {
-    width: 100%;
-  }
-  .front .workspaceBar a {
-    gap: 10px;
-    padding: 0 12px;
-  }
   .front #devices {
     padding-inline: 5vw;
   }
@@ -8339,19 +8243,6 @@ body.work .progressStats p {
     left: auto;
     right: 0;
   }
-  .front .opening {
-    grid-template-columns: 1fr 45vw;
-  }
-  .front .opening h1 {
-    font-size: 5vw;
-  }
-  .front .workspaceBar select {
-    font-size: 14px;
-    padding: 0 5px;
-  }
-  .front .workspaceBar a {
-    font-size: 13px;
-  }
   .front .sceneSteps button {
     padding: 8px 10px;
   }
@@ -8379,42 +8270,17 @@ body.work .progressStats p {
     height: 30px;
   }
   .front .stage {
-    height: clamp(775px, 100svh, 1020px);
+    height: clamp(650px, 100svh, 1000px);
   }
   .front .opening {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    margin: clamp(85px, 11svh, 138px) 6vw 0;
-    text-align: center;
+    margin: clamp(96px, 14svh, 152px) 5vw 0;
   }
   .front .opening h1 {
-    font-size: clamp(32px, 9vw, 53px);
+    font-size: min(11.1vw, 67px);
   }
   .front .opening p {
-    font-size: clamp(15px, 3.8vw, 18px);
-    max-width: 27em;
-    line-height: 1.42;
-  }
-  .front button.filmLink,
-  .front .workspaceBar {
-    align-self: center;
-    height: 44px;
-    font-size: 14px;
-  }
-  .front .workspaceBar {
-    max-width: 400px;
-  }
-  .front button.filmLink {
-    order: 4;
-    height: 36px;
-    font-size: 13px;
-    gap: 8px;
-    padding-right: 10px;
-  }
-  .front .filmLink span {
-    width: 46px;
+    font-size: clamp(15px, 3.75vw, 18px);
+    max-width: 26em;
   }
   .front button.cover {
     width: min(51vw, 28svh);
@@ -8559,9 +8425,6 @@ body.work .progressStats p {
   .front .entryHead .inside {
     padding: 0 10px;
     font-size: 13px;
-  }
-  .front .workspaceBar svg {
-    display: none;
   }
   .front .connections span {
     font-size: 13px;
@@ -9004,12 +8867,7 @@ function renderLanding(
     <div class="stage">
       <div class="opening">
         <h1>AIVI for sales teams</h1>
-        <p>Know who to call, what you promised and when to follow up. Manage CampusOS and HackMyWebsite deals from the first hello to a signed agreement.</p>
-        <button class="filmLink" data-jump="workflow"><span></span>Take a tour of AIVI CRM <i>3 steps</i></button>
-        <div class="workspaceBar">
-          <select aria-label="Choose a workspace"><option value="">Select workspace</option><option value="CampusOS">CampusOS</option><option value="HMW">HackMyWebsite</option></select>
-          <a href="${choose}">Open workspace ${arrow}</a>
-        </div>
+        <p>Track leads, schedule follow&#8209;ups and close deals in one CRM.</p>
       </div>
       <div class="gallery" id="gallery" role="region" aria-label="Explore AIVI CRM" aria-description="Scroll over a card or use the left and right arrows to browse." aria-roledescription="carousel">
         <svg width="0" height="0" aria-hidden="true"><defs>
@@ -9149,12 +9007,6 @@ function renderLanding(
     <dialog class="storyDialog"><button aria-label="Close feature">×</button><div></div></dialog>
   </div>`
   const front = root.querySelector('.front')
-  const bar = front.querySelector('.workspaceBar')
-  bar.querySelector('select').onchange = (e) => {
-    bar.querySelector('a').href = e.target.value
-      ? workspace(e.target.value)
-      : choose
-  }
   const menus = front.querySelectorAll('.entryHead details')
   front.addEventListener('click', (e) => {
     for (const d of menus)
@@ -9312,51 +9164,46 @@ function setupGallery(root, stories, photo, cta) {
     .querySelectorAll('.rackTools>button')
     .forEach((el, i) => (el.onclick = () => show(focus + (i ? 1 : -1))))
   dots.forEach((el, i) => (el.onclick = () => show(i)))
-  // A mouse wheel over a card advances once per notch. Coalesce the burst of
-  // smaller deltas from a trackpad. Never capture zoom or normal page scroll
-  // past either end of the gallery.
-  let travel = 0,
-    lastEvent = -Infinity,
-    lastChange = -Infinity,
-    direction = 0
+  // Keep the entire momentum tail of a swipe on the same card. A quiet
+  // interval, not the duration of the animation, ends a wheel gesture.
+  const idleMs = 240
+  let lastWheel = -Infinity
+  let travel = 0
+  let advanced = false
   root.querySelector('.stage').addEventListener(
     'wheel',
     (event) => {
-      if (
-        !event.cancelable ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.target.closest('select') ||
-        modal.open
-      )
+      if (!event.cancelable || event.ctrlKey || event.metaKey || modal.open)
         return
       const lateral = Math.abs(event.deltaX) > Math.abs(event.deltaY)
       const horizontal = lateral || event.shiftKey
-      if (!horizontal) {
-        if (!event.target.closest('.cover')) return
-        const rect = cards[focus].getBoundingClientRect()
-        if (rect.top < 70 || rect.bottom > innerHeight) return
-      }
       const scale =
         event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerWidth : 1
       const delta = (lateral ? event.deltaX : event.deltaY) * scale
       if (!delta) return
-      const now = performance.now()
-      const sign = Math.sign(delta)
-      const reversed = sign !== direction
-      const gap = now - lastEvent
-      if (gap > 170 || reversed) travel = 0
-      direction = sign
-      lastEvent = now
-      if (!horizontal && (focus + sign < 0 || focus + sign >= cards.length))
-        return
+      const gap = event.timeStamp - lastWheel
+      const direction = Math.sign(delta)
+      // Allow an intentional change of direction without counting tiny rebounds.
+      if (
+        gap >= idleMs ||
+        (gap >= 100 && direction * travel < 0 && Math.abs(delta) >= 28)
+      ) {
+        travel = 0
+        advanced = false
+      }
+      if (!horizontal && !advanced) {
+        if (!event.target.closest('.cover')) return
+        const rect = cards[focus].getBoundingClientRect()
+        if (rect.top < 70 || rect.bottom > innerHeight) return
+        if (focus + direction < 0 || focus + direction >= cards.length) return
+      }
+      lastWheel = event.timeStamp
       event.preventDefault()
-      if (!reversed && gap < 110 && now - lastChange < 390) return
+      if (advanced) return
       travel += delta
       if (Math.abs(travel) < 28) return
-      travel = 0
-      lastChange = now
-      show(focus + sign)
+      advanced = true
+      show(focus + Math.sign(travel))
     },
     { passive: false },
   )
@@ -9514,8 +9361,9 @@ const accessUI = (() => {
     '<svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path fill="currentColor" d="M0 27 12 3h7L7 27zM15 17l4-8 11 18h-8l-3-6-3 6h-6z"/></svg>AIVI'
   const emailField = (autocomplete = 'email') =>
     `<label>Email address<input type="email" name="email" required maxlength="254" autocomplete="${autocomplete}" placeholder="name@company.com"></label>`
+  const resetLink = '<a class="forgotLink" href="#reset">Forgot password?</a>'
   const password = `<div class="passwordField">
-      <div><label for="crmPassword">Password</label><a href="#reset">Forgot password?</a></div>
+      <div><label for="crmPassword">Password</label>${resetLink}</div>
       <div class="passwordInput"><input id="crmPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
       <button type="button" class="showPassword" aria-controls="crmPassword" aria-label="Show password">Show</button></div>
     </div>`
@@ -9566,7 +9414,9 @@ const accessUI = (() => {
         'Reset password',
         'Send reset link',
         demo
-          ? 'Preview only. Password reset emails are disabled.'
+          ? product
+            ? 'Demo accounts use your approved email without a password. Return to sign in with that email. Reset emails are disabled in this preview.'
+            : 'Preview only. Password reset emails are disabled.'
           : 'Enter your account email to receive a password reset link.',
       ],
       link: [
@@ -9611,14 +9461,25 @@ const accessUI = (() => {
     const workspace = product
       ? `<input type="hidden" name="workspace" value="${products.indexOf(product)}">`
       : `<label>Workspace<select name="workspace"><option value="0">CampusOS</option><option value="1">HMW</option></select></label>`
+    // Email-only sign-ins have no password row to hold the recovery action.
+    const recovery =
+      demoEntry || savedDemo
+        ? resetLink
+        : view === 'link'
+          ? `<details class="linkHelp"><summary>Forgot password?</summary>
+          <p>This workspace uses email links. Enter your email above and select “Email sign-in link” to get a new link.</p></details>`
+          : view === 'verify'
+            ? `<a class="forgotLink" href="${login}">Request a new sign-in link</a>`
+            : ''
     const fields = token
-      ? ''
+      ? recovery
       : [
           isRequest ? fullName : '',
           credentials && !demoEntry
             ? emailField('username') + password
             : emailField(),
           credentials || savedDemo || isRequest ? workspace : '',
+          recovery,
         ].join('')
     const sample = demoEntry
       ? `<a class="sample" href="#demo-${products.indexOf(product)}">Explore sample dashboard ${arrow}</a>`
